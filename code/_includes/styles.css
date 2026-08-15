@@ -1,19 +1,27 @@
-/* Variables CSS para personalización */
+/* ============================================================
+   Ritmo Latino Guide — hoja de estilos principal
+   ============================================================ */
+
 :root {
-  --color-primario: #3498db;
-  --color-secundario: #ffffff;
-  --color-fondo: #f4f4f4;
-  --color-texto: #333;
-  --color-hover: #2980b9;
+  --color-fondo: #15101c;
+  --color-fondo-superficie: #1f1826;
+  --color-texto: #f3ecf7;
+  --color-texto-muted: #b9adc4;
+  --color-primario: #e0116f;
+  --color-primario-hover: #ff2e8a;
+  --color-acento: #f2b705;
+  --color-borde: #33283d;
+  --fuente-base: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
   --espaciado: 20px;
-  --tamano-fuente: 18px;
-  /* Variables para personalizar los tamaños de texto */
-  --tamano-h1: clamp(24px, 5vw, 48px);
-  --tamano-h2: clamp(20px, 4vw, 40px);
-  --tamano-h3: clamp(18px, 3.5vw, 32px);
-  --tamano-h4: clamp(16px, 3vw, 28px);
-  --tamano-h5: clamp(14px, 2.5vw, 24px);
-  --tamano-p: clamp(14px, 2vw, 18px);
+  --radio: 12px;
+  --bottom-nav-alto: 64px;
+
+  --tamano-h1: clamp(28px, 5vw, 48px);
+  --tamano-h2: clamp(22px, 4vw, 34px);
+  --tamano-h3: clamp(19px, 3.2vw, 26px);
+  --tamano-h4: clamp(17px, 2.8vw, 22px);
+  --tamano-p: clamp(16px, 2vw, 18px);
 }
 
 /* Reset básico */
@@ -23,115 +31,484 @@
   box-sizing: border-box;
 }
 
-/* Aplicación de tamaños a los títulos */
-h1 {
-  font-size: var(--tamano-h1);
-  font-weight: bold;
-}
-
-h2 {
-  font-size: var(--tamano-h2);
-  font-weight: bold;
-}
-
-h3 {
-  font-size: var(--tamano-h3);
-  font-weight: bold;
-}
-
-h4 {
-  font-size: var(--tamano-h4);
-  font-weight: bold;
-}
-
-h5 {
-  font-size: var(--tamano-h5);
-  font-weight: bold;
-}
-
-/* Tamaño responsivo para los párrafos */
-p {
-  font-size: var(--tamano-p);
-  line-height: 1.6;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--fuente-base);
   color: var(--color-texto);
   background-color: var(--color-fondo);
   line-height: 1.6;
 }
 
-/* HEADER */
-.header {
-  background: var(--color-primario);
-  color: var(--color-secundario);
-  padding: var(--espaciado);
-  text-align: center;
+a {
+  color: var(--color-primario);
 }
 
-.navbar {
-  margin-top: 10px;
+a:hover {
+  color: var(--color-primario-hover);
 }
 
-.nav-links {
-  list-style: none;
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-texto);
+}
+
+h1 { font-size: var(--tamano-h1); }
+h2 { font-size: var(--tamano-h2); margin-top: 2rem; margin-bottom: 0.75rem; }
+h3 { font-size: var(--tamano-h3); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+h4 { font-size: var(--tamano-h4); margin-top: 1.25rem; margin-bottom: 0.5rem; }
+
+p {
+  font-size: var(--tamano-p);
+  margin-bottom: 1rem;
+}
+
+ul, ol {
+  padding-left: 1.4em;
+  margin-bottom: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Cabecera
+   ============================================================ */
+.site-header {
+  background: var(--color-fondo-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.site-header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px var(--espaciado);
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--espaciado);
 }
 
-.nav-links li {
-  display: inline;
-}
-
-.nav-links a {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
-  color: var(--color-secundario);
-  font-size: var(--tamano-fuente);
-  padding: 10px;
-  transition: background 0.3s;
+  color: var(--color-texto);
 }
 
-.nav-links a:hover {
-  background-color: var(--color-hover);
-  border-radius: 5px;
+.brand__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
 }
 
-/* MAIN */
+.brand__name {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.nav-desktop ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-desktop a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: 500;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-desktop a:hover,
+.nav-desktop a[aria-current="page"] {
+  color: var(--color-primario-hover);
+  border-bottom-color: var(--color-primario);
+}
+
+.nav-desktop__social {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-desktop__social a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--color-texto-muted);
+}
+
+.nav-desktop__social a:hover {
+  color: var(--color-primario-hover);
+}
+
+/* Oculta la nav de escritorio en mobile: la sustituye el menú fijo inferior */
+@media (max-width: 768px) {
+  .nav-desktop,
+  .nav-desktop__social {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Menú fijo inferior (mobile)
+   ============================================================ */
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    height: var(--bottom-nav-alto);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    background: var(--color-fondo-superficie);
+    border-top: 1px solid var(--color-borde);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  .bottom-nav__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--color-texto-muted);
+    font-size: 0.72rem;
+    min-height: 44px;
+  }
+
+  .bottom-nav__item.is-active {
+    color: var(--color-primario-hover);
+  }
+
+  .bottom-nav__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Evita que el menú fijo tape contenido, formularios o anuncios */
+  body {
+    padding-bottom: calc(var(--bottom-nav-alto) + env(safe-area-inset-bottom, 0));
+  }
+}
+
+/* ============================================================
+   Contenido principal
+   ============================================================ */
 .main-content {
+  max-width: 1100px;
+  margin: 0 auto;
   padding: var(--espaciado);
-  max-width: 800px;
-  margin: auto;
-  text-align: center;
 }
 
 .section {
-  background: var(--color-secundario);
-  padding: var(--espaciado);
-  margin: var(--espaciado) 0;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  max-width: 760px;
+  margin: 0 auto 2rem;
 }
 
-/* FOOTER */
-.footer {
-  background: var(--color-primario);
-  color: var(--color-secundario);
+.section--narrow {
+  max-width: 620px;
+}
+
+.hero {
   text-align: center;
-  padding: var(--espaciado);
-  margin-top: var(--espaciado);
+  padding: 3rem 1rem;
 }
 
-/* RESPONSIVO */
-@media (max-width: 768px) {
-  .nav-links {
-    flex-direction: column;
-    align-items: center;
-  }
+.hero p {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  color: var(--color-texto-muted);
+}
 
-  .nav-links a {
-    display: block;
-    padding: 12px;
+.button {
+  display: inline-block;
+  background: var(--color-primario);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: var(--radio);
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--color-primario-hover);
+  color: #fff;
+}
+
+/* Tarjetas de artículos (home + índice de blog) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.card {
+  background: var(--color-fondo-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.card:hover {
+  border-color: var(--color-primario);
+}
+
+.card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.card__meta {
+  font-size: 0.8rem;
+  color: var(--color-texto-muted);
+}
+
+/* ============================================================
+   Artículos de blog
+   ============================================================ */
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .article-layout {
+    grid-template-columns: 1fr;
   }
+}
+
+.breadcrumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  padding: 0;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-texto-muted);
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4em;
+}
+
+.breadcrumbs a {
+  color: var(--color-texto-muted);
+}
+
+.article__meta {
+  color: var(--color-texto-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.article__body {
+  max-width: 68ch;
+}
+
+.article__author-box {
+  margin-top: 2.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-fondo-superficie);
+}
+
+.article__author-name {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.article__sidebar h2 {
+  font-size: 1rem;
+  margin-top: 0;
+}
+
+.article__sidebar ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.article__sidebar a {
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+/* ============================================================
+   Formularios
+   ============================================================ */
+.form fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.form input,
+.form textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-fondo-superficie);
+  color: var(--color-texto);
+}
+
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form input[type="submit"] {
+  cursor: pointer;
+  background: var(--color-primario);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  width: fit-content;
+  padding: 12px 24px;
+}
+
+.form input[type="submit"]:hover {
+  background: var(--color-primario-hover);
+}
+
+.section__note {
+  color: var(--color-texto-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   Pie de página
+   ============================================================ */
+.site-footer {
+  background: var(--color-fondo-superficie);
+  border-top: 1px solid var(--color-borde);
+  margin-top: 3rem;
+}
+
+.site-footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem var(--espaciado);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 700px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.site-footer__brand {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer__disclaimer {
+  color: var(--color-texto-muted);
+  font-size: 0.85rem;
+}
+
+.site-footer__heading {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--color-texto-muted);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.site-footer__links ul,
+.site-footer__social ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer__links a,
+.site-footer__social a {
+  text-decoration: none;
+  color: var(--color-texto-muted);
+  font-size: 0.92rem;
+}
+
+.site-footer__links a:hover,
+.site-footer__social a:hover {
+  color: var(--color-primario-hover);
+}
+
+.site-footer__copy {
+  text-align: center;
+  color: var(--color-texto-muted);
+  font-size: 0.8rem;
+  padding: 1.25rem var(--espaciado) calc(1.25rem + var(--bottom-nav-alto));
+}
+
+@media (min-width: 769px) {
+  .site-footer__copy {
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* ============================================================
+   Bloque de anuncios (AdSense)
+   ============================================================ */
+.ad-slot {
+  margin: 2rem auto;
+  min-height: 250px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+  color: var(--color-texto-muted);
+  font-size: 0.8rem;
 }

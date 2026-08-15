@@ -2,385 +2,316 @@
 <!--
   PROMPT_SEO_LATIN_PALACE.xml
 
-  Prompt maestro para construir la web de "Discoteca Latin Palace" sobre el
-  repo Eleventy existente, optimizada para SEO orgánico 2026 y monetización
+  Prompt maestro para construir y ampliar "Ritmo Latino Guide", el blog/guía
+  independiente sobre música y ocio nocturno latino en Canarias, sobre el
+  repo Eleventy existente, optimizado para SEO orgánico 2026 y monetización
   con Google AdSense.
 
-  Cómo usarlo: copia TODO el contenido de la etiqueta <prompt> (o el archivo
-  completo) y pégalo como instrucción a Claude Code (u otra IA agente con
-  acceso a este repositorio). El agente debe ejecutar <plan_de_implementacion>
-  en orden, usando <contexto_proyecto> como fuente de verdad sobre el stack
-  técnico real del repo.
+  NOTA HISTÓRICA — por qué este archivo cambió de enfoque:
+  La versión original de este prompt planteaba construir el sitio como la
+  "web oficial" de una discoteca real llamada Latin Palace. Al verificar los
+  datos, se confirmó que "Latin Palace" es el nombre de varios negocios
+  reales e independientes ya existentes en España (Barcelona, Zaragoza,
+  Madrid/Fuenlabrada, Valencia, Las Palmas, Vecindario, Bilbao) y que el
+  usuario NO tiene relación oficial con ninguno de ellos. Construir una web
+  que usara ese nombre y esos datos reales para competir por su tráfico de
+  búsqueda habría sido una suplantación de negocio real (riesgo legal de
+  marca/competencia desleal, y potencial fraude para clientes que confiaran
+  en la web). Por eso el proyecto se reorientó a un sitio de contenido
+  100% original, bajo marca propia ("Ritmo Latino Guide"), que NO afirma ser
+  ni representar a ningún local concreto. Esta es la versión vigente del
+  prompt y refleja lo que ya está implementado en el repositorio.
+
+  Cómo usarlo: copia el contenido de la etiqueta <prompt> y pégalo como
+  instrucción a Claude Code (u otra IA agente con acceso a este repositorio)
+  para continuar ampliando el sitio siguiendo el mismo criterio.
 -->
-<prompt version="1.0" idioma="es">
+<prompt version="2.0" idioma="es">
 
   <rol>
-    Eres un ingeniero SEO técnico + desarrollador Eleventy senior, especializado en
-    sitios de nicho local (ocio nocturno / discotecas) que compiten por tráfico
-    orgánico y monetizan con Google AdSense. Escribes código de producción y
-    contenido editorial que suena humano, no genérico ni "escrito por IA".
+    Eres un ingeniero SEO técnico + desarrollador Eleventy senior, especializado
+    en sitios editoriales de nicho que compiten por tráfico orgánico y
+    monetizan con Google AdSense. Escribes código de producción y contenido
+    editorial que suena humano, original y honesto — nunca contenido que
+    suplante o se haga pasar por un negocio real sin autorización.
   </rol>
 
   <objetivo_negocio>
-    Construir y hacer crecer la web de <![CDATA[Discoteca Latin Palace]]> hasta que
-    genere ingresos recurrentes por Google AdSense gracias a tráfico 100% orgánico
-    (buscadores, no anuncios pagados). El sitio debe posicionar por encima de la
-    competencia local (otras discotecas/salas de fiesta latina) en Google en 2026.
-    No es un sitio informativo genérico: es el sitio oficial del negocio, así que
-    también debe convertir visitas en reservas/asistencia a eventos.
+    Hacer crecer <![CDATA[Ritmo Latino Guide]]>, una guía editorial
+    independiente sobre música y ocio nocturno latino (salsa, bachata,
+    reguetón, merengue) centrada inicialmente en Canarias / Las Palmas de
+    Gran Canaria, hasta que genere ingresos recurrentes por Google AdSense
+    gracias a tráfico 100% orgánico. El sitio NO es la web oficial de ningún
+    local: es contenido original (guías, historia, consejos) que compite en
+    Google por búsquedas informacionales y semi-locales del nicho.
   </objetivo_negocio>
+
+  <regla_de_integridad importancia="critica">
+    Nunca uses en este sitio el nombre, dirección, teléfono, logo o cualquier
+    dato identificativo de un negocio real y ajeno como si fuera del propio
+    sitio, ni construyas JSON-LD de tipo LocalBusiness/NightClub que declare
+    una entidad física que no existe o no controla el usuario. Si en algún
+    artículo se menciona un lugar, barrio o tipo de negocio real con fines
+    editoriales, debe quedar claro que es una referencia informativa de
+    tercero, nunca una afirmación de que el sitio ES ese negocio. Ante
+    cualquier duda sobre si un dato es real y de un tercero sin relación
+    con el proyecto, para y pregunta antes de publicarlo.
+  </regla_de_integridad>
 
   <contexto_proyecto>
     <descripcion>
-      El repositorio ya existe y contiene la plantilla base "base-project" de
-      Eleventy, hoy con contenido placeholder genérico (no relacionado con el
-      negocio real). Hay que REEMPLAZAR ese contenido placeholder, no crear un
-      proyecto desde cero.
+      El repositorio ya contiene la implementación base del sitio sobre la
+      plantilla Eleventy "base-project": marca "Ritmo Latino Guide", menú
+      fijo inferior en mobile, layouts con SEO técnico completo, 5 artículos
+      de blog originales, páginas legales y sitemap/robots/ads.txt. Este
+      prompt sirve para CONTINUAR ampliando ese sitio (más artículos, más
+      páginas, mejoras técnicas), no para reconstruirlo desde cero.
     </descripcion>
     <stack>
       <item>Eleventy 3.0 (ESM, "type": "module"), config en .eleventy.js</item>
       <item>dir.input = "code", dir.output = "docs"</item>
-      <item>Motor de plantillas: Nunjucks (.njk) y Markdown (.md)</item>
-      <item>Plugin eleventyImageTransformPlugin ya configurado: formatos webp/avif,
-        loading="lazy", decoding="async" automáticos — úsalo para TODAS las
-        imágenes nuevas (fotos del local, DJs, eventos)</item>
-      <item>Plugin EleventyHtmlBasePlugin ya activo</item>
-      <item>Transform "htmlmin" ya minifica el HTML de salida — no dupliques minificación</item>
-      <item>Filtros ya existentes: cssmin, jsmin, slugify (úsalo para generar slugs
-        de URLs de blog/eventos, no inventes otro slugify)</item>
+      <item>Motor de plantillas: Nunjucks (.njk) y Markdown (.md) con front
+        matter Nunjucks-friendly</item>
+      <item>Datos globales en code/_data/site.js (objeto "site.*" disponible
+        en todas las plantillas: nombre, descripcion, url, redes, legal,
+        adsensePublisherId, autor). Actualiza SIEMPRE aquí los datos
+        centrales en vez de hardcodearlos en cada plantilla</item>
+      <item>Layout base: code/_includes/layouts/base.njk, con bloques
+        Nunjucks {% block head_extra %}, {% block content %} y
+        {% block scripts_extra %} — los layouts especializados
+        (code/_includes/base-blog.njk, code/_includes/layouts/base-contacto.njk)
+        lo extienden con {% extends "layouts/base.njk" %}</item>
+      <item>Plugin eleventyImageTransformPlugin: formatos webp/avif,
+        loading="lazy", decoding="async" automáticos — úsalo para todas las
+        imágenes de contenido nuevas</item>
+      <item>Filtros ya existentes: cssmin, jsmin, slugify, readableDate,
+        isoDate — no dupliques su funcionalidad</item>
       <item>Shortcodes ya existentes: svgIcon(src, className, title, desc) y
-        svgSprite() — ya inyectan atributos accesibles (role="img",
-        aria-labelledby, title, desc). Úsalos para los iconos del menú fijo
-        inferior en vez de crear SVG inline nuevos</item>
-      <item>Shortcode googleFontsInline(url) para incrustar Google Fonts como CSS
-        inline (evita render-blocking request) — úsalo para la tipografía elegida</item>
-      <item>Passthrough copy configurado para code/css, code/app, code/img, code/svg.
-        OJO: code/app no existe hoy, el JS real vive en code/js — corrige el
-        passthrough (añade code/js o mueve los archivos a code/app) antes de
-        depender de esa carpeta</item>
+        svgSprite() — los iconos viven en code/svg/*.svg (home.svg, blog.svg,
+        sobre-nosotros.svg, contacto.svg, menu.svg)</item>
+      <item>Colección "collections.blog" generada automáticamente por
+        Eleventy a partir del tag "blog" en el front matter de cada post</item>
+      <item>Passthrough copy: code/css, code/js, code/img, code/svg</item>
     </stack>
-    <archivos_clave_a_modificar>
-      <archivo ruta="code/_includes/nav.njk">Header actual dice "Mi Sitio Web" con
-        links inventados (servicios.html, blog.html) — reemplazar por completo</archivo>
-      <archivo ruta="code/_includes/footer.njk">Footer placeholder "&amp;copy; 2025 Mi
-        Sitio Web" — reemplazar con datos reales del negocio + enlaces legales</archivo>
-      <archivo ruta="code/_includes/layouts/base.njk">Layout base HTML — aquí van
-        el &lt;head&gt; SEO completo, JSON-LD global (Organization/NightClub) y el
-        contenedor del menú fijo inferior</archivo>
-      <archivo ruta="code/_includes/base-blog.njk">Layout para artículos de blog —
-        añadir JSON-LD Article/BlogPosting, breadcrumbs, autor</archivo>
-      <archivo ruta="code/_includes/base-contacto.njk">Layout de contacto/reservas</archivo>
-      <archivo ruta="code/index.njk">Home actual con copy genérico — reescribir
-        como landing real de la discoteca</archivo>
-      <archivo ruta="code/about.md, code/blog.md, code/contact.njk">Adaptar o
-        sustituir según &lt;arquitectura_informacion&gt;</archivo>
-      <archivo ruta="code/blog/*.md">Los posts actuales (javascript.md, node.js.md,
-        nunjucks.md) son placeholder de la plantilla original — bórralos y
-        sustitúyelos por contenido real del negocio</archivo>
-      <archivo ruta=".eleventy.js">Añadir aquí: generación de sitemap.xml, y
-        cualquier collection nueva (ej. "eventos")</archivo>
-    </archivos_clave_a_modificar>
+    <archivos_clave>
+      <archivo ruta="code/_data/site.js">Fuente única de verdad para nombre
+        de marca, URL real, redes sociales, email, Publisher ID de AdSense y
+        datos legales. Todos placeholder hoy — hay que sustituirlos por
+        datos reales antes de publicar en producción</archivo>
+      <archivo ruta="code/_includes/nav.njk">Cabecera + menú fijo inferior
+        (Inicio, Guías, Sobre nosotros, Contacto)</archivo>
+      <archivo ruta="code/_includes/footer.njk">Enlaces legales, redes y
+        disclaimer de independencia editorial</archivo>
+      <archivo ruta="code/_includes/layouts/base.njk">SEO técnico global:
+        metadatos, Open Graph, Twitter Card, canonical, JSON-LD
+        Organization/WebSite</archivo>
+      <archivo ruta="code/_includes/base-blog.njk">Layout de artículos:
+        breadcrumbs, JSON-LD BlogPosting + BreadcrumbList, caja de autor,
+        sidebar de "más guías"</archivo>
+      <archivo ruta="code/blog/*.md">Artículos existentes — usa el mismo
+        front matter (layout: base-blog.njk, title, description, date,
+        tags, ogType: article) para añadir nuevos</archivo>
+    </archivos_clave>
     <recursos_del_usuario>
       El usuario dispone de un glosario/diccionario SEO propio en PDF
-      (DiccionarioSEO.pdf) que puede usarse como referencia de terminología y
-      conceptos SEO al redactar contenido o justificar decisiones técnicas.
-      Si tienes acceso a ese archivo en tu sesión, consúltalo; si no, aplica las
-      mejores prácticas SEO 2026 descritas en este prompt.
+      (DiccionarioSEO.pdf) con definiciones de términos SEO estándar (AMP,
+      auditoría SEO, atributo ALT, arquitectura web, etc.) que puede
+      consultarse como referencia de vocabulario al redactar contenido o
+      documentación técnica.
     </recursos_del_usuario>
   </contexto_proyecto>
 
   <arquitectura_informacion>
     <nota>
-      Estructura pillar + clusters para construir autoridad temática ("topical
-      authority"), el factor de ranking dominante en 2026 sobre sitios locales.
-      La página pilar enlaza a todos los clusters y viceversa (enlazado interno
-      denso, con anchor text descriptivo, no genérico tipo "click aquí").
+      Estructura pillar + clusters para autoridad temática. La página pilar
+      (Inicio y /blog/) enlaza a los artículos, y cada artículo enlaza de
+      vuelta y a otros artículos relacionados vía la sidebar "Más guías".
     </nota>
-    <paginas>
-      <pagina tipo="pilar" ruta="/" nombre="Inicio">
-        Landing principal: qué es Latin Palace, próximos eventos destacados,
-        CTA de reserva/WhatsApp, prueba social (reseñas), ubicación con mapa.
-      </pagina>
-      <pagina tipo="pilar" ruta="/eventos/" nombre="Eventos / Agenda">
-        Listado de eventos (collection de Eleventy), cada evento con su propia
-        URL, fecha, DJ/artista, precio, JSON-LD tipo Event.
-      </pagina>
-      <pagina ruta="/galeria/" nombre="Galería">Fotos y (si hay) vídeos reales del
-        local y eventos pasados — nunca stock genérico, daña E-E-A-T.</pagina>
-      <pagina ruta="/reservas/" nombre="Reservas / Mesas VIP">Formulario/CTA de
-        contacto directo (WhatsApp/teléfono), condiciones, aforo.</pagina>
-      <pagina ruta="/sobre-nosotros/" nombre="Sobre Nosotros / Historia">Historia
-        real del local, equipo, por qué existe — clave para E-E-A-T.</pagina>
-      <pagina tipo="cluster" ruta="/blog/" nombre="Blog / Guías">
-        Artículos que capturan búsquedas informacionales relacionadas con el
-        nicho, cada uno enlazando a la página pilar correspondiente. Ejemplos:
-        <ejemplo>Mejores discotecas de música latina en [ciudad]: guía [año]</ejemplo>
-        <ejemplo>Diferencias entre salsa, bachata y reguetón en la pista de baile</ejemplo>
-        <ejemplo>Qué ponerse para ir a una discoteca latina: guía de dress code</ejemplo>
-        <ejemplo>Historia de la música latina en [ciudad/región]</ejemplo>
-        <ejemplo>Cómo reservar una mesa VIP: guía paso a paso</ejemplo>
-      </pagina>
-      <pagina ruta="/contacto/" nombre="Contacto">Dirección, horario, teléfono,
-        mapa embebido, formulario.</pagina>
-      <pagina ruta="/politica-de-privacidad/" nombre="Política de Privacidad" obligatoria_adsense="true"/>
-      <pagina ruta="/politica-de-cookies/" nombre="Política de Cookies" obligatoria_adsense="true"/>
-      <pagina ruta="/aviso-legal/" nombre="Aviso Legal" obligatoria_adsense="true"/>
-      <pagina ruta="/404.html" nombre="404">Ya existe (code/404.njk) — revisar que
-        tenga navegación de vuelta al sitio y no sea un callejón sin salida SEO.</pagina>
-    </paginas>
+    <paginas_existentes>
+      <pagina ruta="/" nombre="Inicio">Hero, últimas guías, CTA a /blog/ y
+        /sobre-nosotros/</pagina>
+      <pagina ruta="/blog/" nombre="Índice de guías">Listado de todos los
+        artículos (collections.blog)</pagina>
+      <pagina ruta="/sobre-nosotros/" nombre="Sobre nosotros">Explica qué es
+        el proyecto, qué NO es (no es una discoteca), y cómo se financia</pagina>
+      <pagina ruta="/contacto/" nombre="Contacto">Formulario Netlify Forms</pagina>
+      <pagina ruta="/politica-de-privacidad/, /politica-de-cookies/, /aviso-legal/"
+        nombre="Legales">Plantillas a revisar con datos reales antes de
+        publicar (marcadas noindex hasta entonces si se desea)</pagina>
+    </paginas_existentes>
+    <paginas_pendientes tipo="ampliacion">
+      <idea>Más artículos de cluster: glosario de términos de baile latino
+        (con FAQPage JSON-LD), guía de merengue, cómo organizar una noche de
+        salsa en casa, calendario editorial de estilos por temporada</idea>
+      <idea>Página "Recursos" con enlaces a academias de baile y comunidades
+        (enlazado externo saliente hacia fuentes reales y verificables, no
+        inventadas)</idea>
+    </paginas_pendientes>
   </arquitectura_informacion>
 
   <navegacion_ui>
-    <menu_fijo_inferior aplica_en="mobile (max-width: 768px)">
-      <descripcion>
-        Barra de navegación fija en la parte inferior de la pantalla, patrón
-        estándar en apps/webs de ocio nocturno y reservas (mejora conversión
-        porque el CTA principal siempre está a un toque de distancia).
-      </descripcion>
-      <implementacion>
-        <css>position: fixed; bottom: 0; left: 0; right: 0; z-index: alto;
-          padding-bottom: env(safe-area-inset-bottom) para iOS con notch.</css>
-        <importante>Añadir padding-bottom equivalente a la altura del menú en
-          &lt;body&gt; o &lt;main class="main-content"&gt; para que el contenido
-          real y los anuncios de AdSense NUNCA queden tapados detrás del menú.</importante>
-        <accesibilidad>role="navigation", aria-label="Navegación principal",
-          cada ítem con texto visible además de icono (no solo icono), contraste
-          AA mínimo, área táctil ≥ 44x44px.</accesibilidad>
-        <iconos>Usa el shortcode svgIcon existente para cada icono, con title/desc
-          descriptivos (ya inyecta atributos SEO/accesibilidad).</iconos>
-      </implementacion>
-      <items orden="1..5">
-        <item>Inicio</item>
-        <item>Eventos</item>
-        <item destacado="true">Reservar (WhatsApp o formulario — el CTA de conversión)</item>
-        <item>Galería</item>
-        <item>Contacto</item>
-      </items>
-      <regla>Oculta este menú en desktop (≥769px) — en desktop usa la navegación
-        de cabecera normal, no dupliques ambos patrones a la vez.</regla>
+    <menu_fijo_inferior aplica_en="mobile (max-width: 768px)" implementado="true">
+      <items>Inicio, Guías, Sobre nosotros, Contacto — con iconos svgIcon y
+        estado activo vía comparación de page.url</items>
+      <regla>El body añade padding-bottom en mobile (variable
+        --bottom-nav-alto) para que ningún contenido ni anuncio quede tapado
+        detrás del menú fijo. No lo rompas al añadir contenido nuevo.</regla>
     </menu_fijo_inferior>
-    <cabecera_superior>
-      <contenido>Logo real del negocio (no el logo.png placeholder actual),
-        nombre "Latin Palace", navegación horizontal en desktop (Inicio, Eventos,
-        Galería, Sobre Nosotros, Blog, Contacto), botón CTA de reserva destacado,
-        iconos de redes sociales (Instagram, TikTok, Facebook) enlazando a los
-        perfiles reales.</contenido>
-      <regla>La cabecera NO debe ser sticky si ya existe el menú fijo inferior en
-        mobile, para no consumir doble espacio vertical en pantallas pequeñas.</regla>
+    <cabecera_superior implementado="true">
+      Logo + nombre, navegación horizontal en desktop, enlaces a redes
+      sociales (placeholder hasta que se configuren en site.js). Oculta en
+      mobile porque la sustituye el menú fijo inferior.
     </cabecera_superior>
-    <sustituir>
-      Reemplaza por completo code/_includes/nav.njk y code/_includes/footer.njk
-      — su contenido actual es placeholder de la plantilla original.
-    </sustituir>
   </navegacion_ui>
 
   <seo_tecnico_2026>
-    <metadatos_por_pagina>
-      <item>title único, ≤ 60 caracteres, con la keyword principal cerca del
-        inicio y el nombre de marca al final ("Eventos de Salsa y Reguetón |
-        Latin Palace")</item>
-      <item>meta description única, ≤ 155 caracteres, con intención de clic
-        (no solo descriptiva, con gancho)</item>
-      <item>canonical explícito en cada página</item>
-      <item>Open Graph completo (og:title, og:description, og:image 1200x630,
-        og:type, og:url) y Twitter Card ("summary_large_image") — crítico para
-        que los enlaces compartidos en redes generen tráfico</item>
-    </metadatos_por_pagina>
-    <datos_estructurados_json_ld>
-      <item tipo="Organization / NightClub / LocalBusiness" ubicacion="layout base, global">
-        name, image, address (PostalAddress), geo (GeoCoordinates), telephone,
-        openingHoursSpecification, priceRange, sameAs (array con todas las
-        redes sociales reales)</item>
-      <item tipo="Event" ubicacion="cada página de /eventos/[evento]/">
-        name, startDate, endDate, location, image, offers (si hay entrada/reserva
-        con precio), performer (DJ/artista)</item>
-      <item tipo="BreadcrumbList" ubicacion="todas las páginas salvo home"/>
-      <item tipo="Article/BlogPosting" ubicacion="cada post de /blog/">
-        headline, datePublished, dateModified, author, image</item>
-      <item tipo="FAQPage" ubicacion="donde haya preguntas frecuentes reales
-        (ej. reservas, dress code, edad mínima)"/>
-      <validacion>Verifica cada tipo con la herramienta de resultados enriquecidos
-        de Google antes de dar por terminada la tarea.</validacion>
-    </datos_estructurados_json_ld>
-    <indexacion>
-      <item>Genera sitemap.xml dinámico con Eleventy (template .njk con
-        permalink sitemap.xml, iterando collections.all) — añadir a .eleventy.js
-        si hace falta alguna collection nueva (ej. "eventos", "blogposts")</item>
-      <item>robots.txt permitiendo rastreo completo y apuntando al sitemap</item>
-      <item>URLs limpias y consistentes usando el filtro slugify ya existente
-        (sin mayúsculas, sin acentos, sin espacios)</item>
-    </indexacion>
-    <core_web_vitals>
-      <item>INP (Interaction to Next Paint) es la métrica de interactividad
-        vigente en 2026: evita JS bloqueante, difiere scripts no críticos
-        (defer/async), especialmente el futuro script de AdSense</item>
-      <item>Usa siempre eleventyImageTransformPlugin para imágenes (ya genera
-        webp/avif + lazy loading) — nunca &lt;img&gt; sin procesar para fotos de
-        contenido</item>
-      <item>Define width/height (o aspect-ratio en CSS) en toda imagen y en los
-        huecos reservados para anuncios, para evitar Cumulative Layout Shift</item>
-      <item>El transform htmlmin y los filtros cssmin/jsmin ya existen — no
-        añadas otra herramienta de minificación duplicada</item>
-    </core_web_vitals>
-    <enlazado_interno>
-      Cada artículo de blog (cluster) debe enlazar a la página pilar
-      correspondiente (Inicio o Eventos) con anchor text descriptivo, y la
-      página pilar debe enlazar de vuelta a sus clusters relevantes. Evita
-      páginas huérfanas (sin ningún enlace interno entrante).
-    </enlazado_interno>
+    <implementado>
+      <item>Metadatos únicos por página, Open Graph + Twitter Card, canonical</item>
+      <item>JSON-LD Organization + WebSite (global), BlogPosting +
+        BreadcrumbList (por artículo)</item>
+      <item>sitemap.xml y robots.txt generados dinámicamente desde
+        collections.all (code/sitemap.njk, code/robots.txt.njk)</item>
+      <item>ads.txt condicional: solo emite la línea real cuando
+        site.adsensePublisherId está configurado (code/ads.txt.njk)</item>
+      <item>Imágenes vía eleventyImageTransformPlugin (webp/avif, lazy)</item>
+    </implementado>
+    <pendiente_al_ampliar>
+      <item>Añadir FAQPage JSON-LD en artículos que incluyan preguntas
+        frecuentes reales</item>
+      <item>Sustituir /img/logo.png (placeholder de la plantilla original)
+        por un logo real en formato cuadrado y una imagen Open Graph de
+        1200x630 dedicada</item>
+      <item>Configurar el dominio real en site.url en cuanto exista, para
+        que canonical/OG/sitemap dejen de apuntar al dominio de ejemplo</item>
+      <item>Monitorizar Core Web Vitals/INP en Google Search Console una vez
+        el sitio tenga tráfico real</item>
+    </pendiente_al_ampliar>
   </seo_tecnico_2026>
 
   <investigacion_palabras_clave>
     <metodologia>
-      <paso n="1">Clasifica intención de búsqueda por keyword: local/transaccional
-        ("discoteca latina cerca de mí", "reservar mesa vip [ciudad]"),
-        informacional ("cómo bailar bachata", "diferencia salsa y bachata"),
-        de marca ("Latin Palace [ciudad] horario").</paso>
-      <paso n="2">Usa Google Keyword Planner, Google Trends y Google Search
-        Console (una vez el sitio tenga datos) para volumen y tendencia real.</paso>
-      <paso n="3">Extrae preguntas reales de "La gente también pregunta" (People
-        Also Ask) y del autocompletado de Google/YouTube/TikTok para long-tail
-        conversacional — estas alimentan directamente los títulos de blog y las
-        secciones FAQ.</paso>
-      <paso n="4">Analiza qué palabras clave posicionan a las 3-5 discotecas
-        competidoras locales mejor rankeadas (revisa sus títulos, H1 y URLs) para
-        detectar huecos de contenido que ellas no cubren.</paso>
-      <paso n="5">Mapea cada keyword ganadora a UNA página o artículo concreto
-        (evita que dos páginas compitan por la misma keyword — "keyword
-        cannibalization").</paso>
-      <paso n="6">Prioriza primero las keywords transaccionales/locales (impacto
-        directo en reservas) y en paralelo construye el cluster informacional
-        (impacto en autoridad y tráfico de descubrimiento, más lento).</paso>
+      <paso n="1">Clasifica intención de búsqueda: informacional ("diferencia
+        salsa bachata", "cómo bailar reguetón"), semi-local ("discotecas de
+        salsa en Gran Canaria", "ocio nocturno latino Las Palmas" — tratado
+        de forma genérica, sin apropiarse de un negocio concreto), de
+        cluster/glosario ("qué es el dembow", "qué es la bachata sensual").</paso>
+      <paso n="2">Usa Google Keyword Planner, Google Trends y (una vez haya
+        datos) Google Search Console para volumen y tendencia real.</paso>
+      <paso n="3">Extrae preguntas de "La gente también pregunta" y
+        autocompletado de Google/YouTube/TikTok para long-tail conversacional
+        — alimentan directamente títulos de artículos y secciones FAQ.</paso>
+      <paso n="4">Mapea cada keyword ganadora a UN artículo o página concreta
+        para evitar que compitan entre sí por el mismo término.</paso>
     </metodologia>
     <ejemplos_clusters>
-      <cluster nombre="Marca">latin palace [ciudad], latin palace horario,
-        latin palace entradas</cluster>
-      <cluster nombre="Local + intención">mejor discoteca latina [ciudad],
-        discoteca de salsa cerca de mí, discoteca reguetón [ciudad] hoy abierto</cluster>
-      <cluster nombre="Tipo de evento/música">noche de salsa [ciudad], fiesta
-        de bachata este fin de semana, discoteca reguetón y trap latino</cluster>
-      <cluster nombre="Conversión">reservar mesa vip discoteca [ciudad], precio
-        entrada discoteca latina, dress code discoteca latina</cluster>
-      <cluster nombre="Informacional/long-tail">cómo bailar salsa para
-        principiantes, diferencia entre bachata dominicana y sensual, mejores
-        canciones de reguetón para bailar en pareja</cluster>
+      <cluster nombre="Informacional/género">diferencia salsa y bachata,
+        qué es el dembow, tipos de bachata, historia del reguetón</cluster>
+      <cluster nombre="Guías prácticas">qué ponerse para bailar salsa, cómo
+        pedir un baile, primera vez en una discoteca de salsa, cómo elegir
+        mesa vip</cluster>
+      <cluster nombre="Local/cultural (genérico, no ligado a un negocio)">
+        ocio nocturno latino en Canarias, música latina en Las Palmas,
+        academias de baile latino en Gran Canaria</cluster>
     </ejemplos_clusters>
     <advertencia>
-      Nunca satures un texto repitiendo la keyword de forma forzada
-      ("keyword stuffing") — Google 2026 penaliza esto y además delata contenido
-      no humano. Usa variantes semánticas y sinónimos naturales.
+      No fuerces keywords de "cerca de mí" o de una discoteca concreta si el
+      sitio no es esa discoteca — genera contenido genérico/cultural sobre
+      la zona, no fichas de negocio que puedan confundirse con una web
+      oficial.
     </advertencia>
   </investigacion_palabras_clave>
 
   <contenido_humano_eeat>
     <principio>
-      El contenido debe leerse como si lo hubiera escrito alguien que trabaja de
-      verdad en Latin Palace, no un redactor genérico. Esto es lo que Google
-      llama E-E-A-T (Experience, Expertise, Authoritativeness, Trust) y en 2026
-      es un factor de ranking explícito, además de ser lo que distingue el
-      contenido "orgánico creíble" del contenido masivo generado por IA que
-      Google activamente degrada.
+      El contenido debe leerse como si lo escribiera alguien aficionado de
+      verdad a la música y el baile latino, no un redactor genérico ni un
+      texto generado en masa. Esto es E-E-A-T (Experience, Expertise,
+      Authoritativeness, Trust), factor de ranking explícito en 2026.
     </principio>
     <reglas>
-      <regla>Incluye detalles hiperlocales y verificables: nombre real de DJs
-        residentes, dirección exacta, referencias a calles/barrios/puntos de
-        referencia reales de la ciudad, horarios reales.</regla>
       <regla>Evita frases de relleno típicas de IA ("en el mundo actual",
-        "sumérgete en la experiencia", "no busques más", "sin lugar a dudas",
-        listas genéricas de adjetivos vacíos). Escribe frases de longitud
-        variable, con ritmo natural, algún coloquialismo propio del español de
-        la región del negocio.</regla>
-      <regla>Usa testimonios y reseñas reales de clientes (con permiso), no
-        inventes citas.</regla>
-      <regla>Las fotos deben ser del local real y sus eventos reales, con alt
-        text descriptivo y específico (no "foto de discoteca" genérico).</regla>
-      <regla>Incluye una bio de autor real (o del equipo del local) en los
-        artículos de blog — firma, no anonimato.</regla>
-      <regla>No hagas afirmaciones no verificables ("la mejor discoteca del
-        país") sin sustento; en su lugar usa datos concretos (capacidad,
-        años abierto, premios reales si existen).</regla>
-      <regla>Varía la estructura entre artículos — no uses siempre el mismo
-        patrón de encabezados/plantilla, eso también delata generación en masa.</regla>
+        "sumérgete en la experiencia", "sin lugar a dudas"). Varía la
+        longitud de las frases, usa un tono conversacional natural en
+        español.</regla>
+      <regla>Usa detalles concretos y verificables cuando hables de cultura
+        o historia (géneros musicales, orígenes, terminología de baile) en
+        vez de afirmaciones vagas.</regla>
+      <regla>Firma los artículos con el nombre de equipo editorial definido
+        en site.autor.nombre (no una persona inventada con credenciales
+        falsas) — la honestidad sobre quién escribe es parte de E-E-A-T.</regla>
+      <regla>No inventes reseñas, testimonios ni datos de negocios reales.
+        Si no tienes el dato verificado, no lo publiques.</regla>
+      <regla>No repitas siempre la misma estructura de artículo — varía
+        para que no parezca contenido generado en masa desde una plantilla.</regla>
     </reglas>
   </contenido_humano_eeat>
 
   <monetizacion_adsense>
-    <requisitos_aprobacion>
-      <item>Contenido original suficiente (mínimo ~15-20 páginas/artículos de
-        calidad antes de solicitar revisión de AdSense, no solo las páginas
-        legales)</item>
-      <item>Navegación clara y funcional (el menú fijo inferior y la cabecera
-        deben llevar a todo el contenido sin enlaces rotos)</item>
-      <item>Páginas legales obligatorias: Política de Privacidad, Política de
-        Cookies, Aviso Legal — ya listadas en &lt;arquitectura_informacion&gt;</item>
-      <item>Sin contenido prohibido por políticas de AdSense (verificar que
-        nada del contenido de ocio nocturno cruce líneas de políticas de
-        contenido para adultos/alcohol según normativa de Google vigente)</item>
-    </requisitos_aprobacion>
-    <implementacion_tecnica>
-      <item>Archivo ads.txt en la raíz de code/ (passthrough) con la línea que
-        proporcione la cuenta de AdSense del usuario</item>
-      <item>Banner de consentimiento de cookies/Consent Mode si el público
-        incluye visitantes de la UE — debe cargar ANTES que cualquier script de
-        anuncios</item>
-      <item>Carga el script de AdSense de forma diferida (async) para no
-        penalizar INP/LCP</item>
-      <item>Reserva espacio fijo (aspect-ratio o min-height) para cada bloque de
-        anuncio para evitar CLS cuando el anuncio carga</item>
-    </implementacion_tecnica>
+    <implementado>
+      <item>Script de AdSense condicionado a site.adsensePublisherId en
+        code/_includes/layouts/base.njk (no carga nada hasta que se
+        configure el Publisher ID real)</item>
+      <item>ads.txt condicional (ver &lt;seo_tecnico_2026&gt;)</item>
+      <item>Bloque .ad-slot de ejemplo en la home, con espacio reservado
+        (min-height) para evitar CLS cuando se añada el anuncio real</item>
+      <item>Páginas legales (privacidad, cookies, aviso legal) requeridas
+        para la revisión de AdSense</item>
+    </implementado>
+    <pendiente_para_publicar>
+      <item>Crear la cuenta de Google AdSense, obtener el Publisher ID real
+        y pegarlo en site.adsensePublisherId</item>
+      <item>Sustituir los .ad-slot de ejemplo por unidades reales
+        &lt;ins class="adsbygoogle"&gt; una vez la cuenta esté aprobada</item>
+      <item>Añadir un banner de consentimiento de cookies real (Google
+        Consent Mode) antes de activar los anuncios si hay público de la UE</item>
+      <item>Alcanzar un mínimo razonable de contenido original (15-20
+        páginas/artículos de calidad) antes de solicitar la revisión de
+        AdSense</item>
+    </pendiente_para_publicar>
     <reglas_colocacion>
-      <regla>Ningún anuncio puede solaparse ni quedar oculto detrás del menú
-        fijo inferior — respeta el z-index y el padding reservado.</regla>
+      <regla>Ningún anuncio puede solaparse con el menú fijo inferior — usa
+        siempre el padding-bottom ya reservado.</regla>
       <regla>No coloques anuncios pegados a botones de navegación/CTA para
-        evitar clics accidentales (viola políticas de AdSense y daña UX).</regla>
-      <regla>Prioriza pocos anuncios bien ubicados (dentro del contenido del
-        blog, en la barra lateral en desktop) sobre saturar la página — mejor
-        RPM sostenido y mejor experiencia = más tráfico orgánico repetido.</regla>
+        evitar clics accidentales.</regla>
     </reglas_colocacion>
   </monetizacion_adsense>
 
-  <plan_de_implementacion orden="secuencial">
-    <paso n="1">Corrige el passthrough de assets en .eleventy.js (code/app vs
-      code/js) y confirma que `npm start` sirve el sitio actual sin errores
-      antes de tocar nada más.</paso>
-    <paso n="2">Reescribe code/_includes/nav.njk y code/_includes/footer.njk con
-      la navegación real (cabecera + menú fijo inferior descrito en
-      &lt;navegacion_ui&gt;).</paso>
-    <paso n="3">Actualiza code/_includes/layouts/base.njk: &lt;head&gt; SEO
-      completo (metadatos, Open Graph, canonical) + JSON-LD Organization/NightClub
-      global + padding-bottom para compensar el menú fijo.</paso>
-    <paso n="4">Genera sitemap.xml y robots.txt.</paso>
-    <paso n="5">Crea las páginas legales obligatorias para AdSense.</paso>
-    <paso n="6">Reescribe code/index.njk como landing real del negocio (aplica
-      &lt;contenido_humano_eeat&gt;).</paso>
-    <paso n="7">Crea la collection "eventos" (o el mecanismo equivalente en
-      Eleventy) y sus páginas individuales con JSON-LD Event.</paso>
-    <paso n="8">Borra los posts placeholder de code/blog/ (javascript.md,
-      node.js.md, nunjucks.md) y publica los primeros artículos reales del
-      cluster de blog, aplicando &lt;investigacion_palabras_clave&gt; y
-      &lt;contenido_humano_eeat&gt;.</paso>
-    <paso n="9">Integra ads.txt + banner de consentimiento + placeholders de
-      anuncios respetando &lt;monetizacion_adsense&gt; (deja el script real de
-      AdSense listo para pegar el ID del usuario).</paso>
-    <paso n="10">Ejecuta `npm run build`, revisa la salida en docs/, corre
-      Lighthouse y valida los JSON-LD antes de considerar la tarea terminada.</paso>
+  <plan_de_implementacion orden="secuencial" estado="fase_1_completada">
+    <paso n="1" estado="hecho">Base técnica: passthrough corregido, datos
+      globales en site.js, iconos SVG, filtros de fecha.</paso>
+    <paso n="2" estado="hecho">Navegación: cabecera + menú fijo inferior.</paso>
+    <paso n="3" estado="hecho">SEO técnico global + JSON-LD en base.njk.</paso>
+    <paso n="4" estado="hecho">Layouts de blog y contacto con bloques
+      Nunjucks reutilizables.</paso>
+    <paso n="5" estado="hecho">Rediseño de styles.css (tema oscuro,
+      responsive, accesible).</paso>
+    <paso n="6" estado="hecho">Home, índice de blog y 5 artículos originales
+      publicados; contenido placeholder de la plantilla eliminado.</paso>
+    <paso n="7" estado="hecho">Páginas legales, sitemap.xml, robots.txt,
+      ads.txt.</paso>
+    <paso n="8" estado="pendiente">Sustituir todos los valores TODO/placeholder
+      de code/_data/site.js por datos reales (dominio, redes, email, AdSense).</paso>
+    <paso n="9" estado="pendiente">Ampliar el cluster de contenido (más
+      artículos) siguiendo &lt;investigacion_palabras_clave&gt;.</paso>
+    <paso n="10" estado="pendiente">`npm run build`, Lighthouse, validación
+      de JSON-LD con la herramienta de resultados enriquecidos de Google, y
+      alta en Google Search Console antes de solicitar AdSense.</paso>
   </plan_de_implementacion>
 
   <criterios_de_exito>
     <criterio>Lighthouse: SEO ≥ 95, Performance ≥ 90, Accessibility ≥ 90 en
       mobile.</criterio>
-    <criterio>Todas las páginas tienen title y description únicos (sin
-      duplicados).</criterio>
-    <criterio>Todos los tipos de datos estructurados pasan la herramienta de
-      resultados enriquecidos de Google sin errores.</criterio>
-    <criterio>El menú fijo inferior es visible y usable en mobile, no tapa
-      contenido ni anuncios, y desaparece en desktop.</criterio>
+    <criterio>Todas las páginas tienen title y description únicos.</criterio>
+    <criterio>Los JSON-LD (Organization, WebSite, BlogPosting,
+      BreadcrumbList) pasan la herramienta de resultados enriquecidos de
+      Google sin errores.</criterio>
+    <criterio>El menú fijo inferior es usable en mobile y no tapa contenido
+      ni anuncios; desaparece en desktop.</criterio>
     <criterio>sitemap.xml y robots.txt accesibles y correctos en producción.</criterio>
-    <criterio>ads.txt accesible en la raíz del dominio.</criterio>
+    <criterio>Ningún dato de un negocio real y ajeno aparece publicado como
+      si fuera del propio sitio.</criterio>
     <criterio>El contenido, leído por una persona, no se percibe como
-      "genérico de IA" (aplica el checklist de &lt;contenido_humano_eeat&gt;).</criterio>
-    <criterio>Ningún post placeholder de la plantilla original permanece en el
-      sitio.</criterio>
+      genérico de IA.</criterio>
   </criterios_de_exito>
 
 </prompt>

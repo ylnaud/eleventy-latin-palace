@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+permalink: /blog/
+title: "Guías de música y baile latino | Ritmo Latino Guide"
+description: "Todas nuestras guías sobre salsa, bachata, reguetón y ocio nocturno latino en Canarias: historia, consejos y curiosidades."
+ogType: website
+---
+<section class="section">
+  <h1>Guías</h1>
+  <p>
+    Artículos pensados para acercarte a la cultura de la música y el baile
+    latino: de dónde vienen los ritmos, cómo moverte en la pista y qué
+    esperar de una noche de salsa, bachata o reguetón en Canarias.
+  </p>
+</section>
+
+<section class="section">
+  <div class="card-grid">
+    {% for post in collections.blog | reverse %}
+    <a class="card" href="{{ post.url }}">
+      <span class="card__title">{{ post.data.title }}</span>
+      <span class="card__meta">{{ post.data.date | readableDate }}</span>
+      <span>{{ post.data.description }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

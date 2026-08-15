@@ -1,3 +1,35 @@
-<footer class="footer">
-    <p>&copy; 2025 Mi Sitio Web. Todos los derechos reservados.</p>
-  </footer>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__brand">{{ site.nombre }}</p>
+      <p>{{ site.descripcion }}</p>
+      <p class="site-footer__disclaimer">
+        {{ site.nombre }} es una guía editorial independiente sobre música y ocio
+        nocturno latino en {{ site.region }}. No somos una discoteca ni
+        representamos a ningún local en concreto: cuando mencionamos salas o
+        eventos lo hacemos con fines informativos.
+      </p>
+    </div>
+
+    <nav class="site-footer__links" aria-label="Enlaces legales">
+      <p class="site-footer__heading">Legal</p>
+      <ul>
+        <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+        <li><a href="/politica-de-cookies/">Política de cookies</a></li>
+        <li><a href="/aviso-legal/">Aviso legal</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__social">
+      <p class="site-footer__heading">Síguenos</p>
+      <ul>
+        <li><a href="{{ site.redes.instagram }}" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+        <li><a href="{{ site.redes.tiktok }}" rel="noopener noreferrer" target="_blank">TikTok</a></li>
+        <li><a href="{{ site.redes.facebook }}" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+        <li><a href="mailto:{{ site.emailContacto }}">{{ site.emailContacto }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="site-footer__copy">&copy; {{ currentYear }} {{ site.nombre }}. Todos los derechos reservados.</p>
+</footer>

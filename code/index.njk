@@ -1,14 +1,48 @@
 ---
 layout: layouts/base.njk
-title: Bienvenido a mi Project
-descripcion: Explorando el conocimiento, compartiendo ideas y proyectos.
+title: "Ritmo Latino Guide — Guía de música y ocio nocturno latino en Canarias"
+description: "Guías, historia y consejos sobre salsa, bachata, reguetón y la cultura de ocio nocturno latino en Gran Canaria y el resto de Canarias."
+ogType: website
 ---
-<section class="section">
-    <h2>{{title}}</h2>
-    <p>Este es un sitio web con una estructura reutilizable.</p>
-  </section>
+<section class="hero">
+  <h1>Tu guía independiente de música y baile latino en Canarias</h1>
+  <p>
+    En {{ site.nombre }} escribimos sobre salsa, bachata, reguetón y la
+    cultura de las noches latinas en Gran Canaria: cómo bailar, qué esperar
+    de una sala, cómo vestir y de dónde viene cada ritmo. Contenido pensado
+    para quien va a salir por primera vez y para quien ya se sabe todos los
+    pasos.
+  </p>
+  <a href="/blog/" class="button">Ver todas las guías</a>
+</section>
 
 <section class="section">
-    <h2>Nuestros Servicios</h2>
-    <p>Ofrecemos las mejores soluciones para ti.</p>
+  <h2>Últimas guías</h2>
+  <div class="card-grid">
+    {% for post in (collections.blog | reverse).slice(0, 6) %}
+    <a class="card" href="{{ post.url }}">
+      <span class="card__title">{{ post.data.title }}</span>
+      <span class="card__meta">{{ post.data.date | readableDate }}</span>
+      <span>{{ post.data.description }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="ad-slot" aria-hidden="true">
+  <!-- Espacio reservado para un bloque de anuncios de Google AdSense. -->
+  <!-- Sustituye este div por tu unidad <ins class="adsbygoogle"> real  -->
+  <!-- una vez tengas la cuenta aprobada y site.adsensePublisherId configurado. -->
+  Espacio publicitario
+</div>
+
+<section class="section">
+  <h2>¿Por qué esta guía?</h2>
+  <p>
+    {{ site.nombre }} es un proyecto editorial independiente: no somos una
+    discoteca ni representamos a ningún local en concreto. Escribimos para
+    quien busca información honesta sobre la escena de música latina en
+    Canarias, sin publicidad encubierta ni promesas vacías.
+  </p>
+  <a href="/sobre-nosotros/" class="button">Conoce el proyecto</a>
 </section>

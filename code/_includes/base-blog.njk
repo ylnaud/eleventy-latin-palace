@@ -1,35 +1,80 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8"/>
-    <link rel="icon" href="/img/logo.png"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{ title }}</title>
-    <meta
-    name="description" content="{{ descripcion }}"/> <!-- capture the CSS content as a Nunjucks variable -->
-    {% set css %}
-    {% include "styles.css" %}
-    {% endset %}
-    <!-- feed it through our cssmin filter to minify -->
-    <style>
-      {{css | cssmin | safe}}</style>
-  </head>
-  <body>
-    <article>
-      <header>{% include "nav.njk" %}</header>
-      <main class="container">{{ content | safe }}</main>
-      <aside>
-        <h2>Categorías</h2>
-        <h3>Blog</h3>
-        <ul>
-          {% for article in collections.blog %}
-            <li>
-              <a href="{{ article.url }}">{{ article.data.title }}</a>
-            </li>
-          {% endfor %}
-        </ul>
-      </aside>
-      {% include "footer.njk" %}
-    </article>
-  </body>
-</html>
+{% extends "layouts/base.njk" %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ title }}",
+    "description": "{{ description }}",
+    "datePublished": "{{ date | isoDate }}",
+    "dateModified": "{{ (updated or date) | isoDate }}",
+    "inLanguage": "es",
+    "author": {
+      "@type": "Organization",
+      "name": "{{ author or site.autor.nombre }}"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ site.nombre }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ site.url }}/img/logo.png"
+      }
+    },
+    "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
+  }
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ site.url }}/" },
+      { "@type": "ListItem", "position": 2, "name": "Guías", "item": "{{ site.url }}/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "{{ title }}", "item": "{{ site.url }}{{ page.url }}" }
+    ]
+  }
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="article-layout">
+  <article class="article">
+    <nav class="breadcrumbs" aria-label="Migas de pan">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/blog/">Guías</a></li>
+        <li aria-current="page">{{ title }}</li>
+      </ol>
+    </nav>
+
+    <header class="article__header">
+      <h1>{{ title }}</h1>
+      <p class="article__meta">
+        Por {{ author or site.autor.nombre }} · <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+      </p>
+    </header>
+
+    <div class="article__body">
+      {{ content | safe }}
+    </div>
+
+    <footer class="article__author-box">
+      <p class="article__author-name">{{ author or site.autor.nombre }}</p>
+      <p>{{ site.autor.descripcion }}</p>
+    </footer>
+  </article>
+
+  <aside class="article__sidebar" aria-label="Más guías">
+    <h2>Más guías</h2>
+    <ul>
+      {% for post in collections.blog | reverse %}
+        {% if post.url != page.url %}
+        <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

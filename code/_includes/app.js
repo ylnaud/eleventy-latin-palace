@@ -46,5 +46,8 @@ document.addEventListener("DOMContentLoaded", (event) => {
       .catch((error) => alert(error));
   };
 
-  document.querySelector("form").addEventListener("submit", handleSubmit);
+  const form = document.querySelector("form");
+  if (form) {
+    form.addEventListener("submit", handleSubmit);
+  }
 });
