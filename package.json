@@ -1,7 +1,7 @@
 {
-  "name": "base-project",
+  "name": "ritmo-latino-guide",
   "version": "1.0.0",
-  "description": "template base",
+  "description": "Ritmo Latino Guide — guía editorial independiente sobre música y ocio nocturno latino en Canarias, construida con Eleventy.",
   "main": ".eleventy.js",
   "type": "module",
   "scripts": {

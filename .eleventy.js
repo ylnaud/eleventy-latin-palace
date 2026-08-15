@@ -14,8 +14,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default function (eleventyConfig) {
   // Archivos a copiar directamente
   eleventyConfig.addPassthroughCopy("code/css");
-
-  eleventyConfig.addPassthroughCopy("code/app");
+  eleventyConfig.addPassthroughCopy("code/js");
   eleventyConfig.addPassthroughCopy("code/img");
   eleventyConfig.addPassthroughCopy("code/svg");
 
@@ -130,6 +129,8 @@ export default function (eleventyConfig) {
 
   // Plugins
 
+  eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());
+
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     formats: ["webp", "avif"],
@@ -143,6 +144,19 @@ export default function (eleventyConfig) {
       },
       pictureAttributes: { class: "picture miguel" },
     },
+  });
+
+  // Fecha legible para artículos del blog (SEO/UX: fechas humanas, no ISO crudo)
+  eleventyConfig.addFilter("readableDate", function (dateObj) {
+    return new Date(dateObj).toLocaleDateString("es-ES", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  });
+
+  eleventyConfig.addFilter("isoDate", function (dateObj) {
+    return new Date(dateObj).toISOString();
   });
 
   eleventyConfig.addFilter("slugify", function (str, maxLength = 50) {

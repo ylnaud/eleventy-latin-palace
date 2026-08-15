@@ -1,23 +1,74 @@
 <!doctype html>
-<html lang="es">
+<html lang="{{ site.idioma }}">
   <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}"/>
+    <meta name="robots" content="{% if noindex %}noindex, nofollow{% else %}index, follow{% endif %}"/>
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}"/>
     <link rel="icon" href="/img/logo.png"/>
-    <meta name="description" content="{{ descripcion }}"/> {% set css %}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="{{ ogType or 'website' }}"/>
+    <meta property="og:site_name" content="{{ site.nombre }}"/>
+    <meta property="og:title" content="{{ title }}"/>
+    <meta property="og:description" content="{{ description }}"/>
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}"/>
+    <meta property="og:image" content="{{ ogImage or (site.url + '/img/logo.png') }}"/>
+    <meta property="og:locale" content="es_ES"/>
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="{{ title }}"/>
+    <meta name="twitter:description" content="{{ description }}"/>
+    <meta name="twitter:image" content="{{ ogImage or (site.url + '/img/logo.png') }}"/>
+
+    <!-- JSON-LD: identidad del sitio (Organization/WebSite), presente en todas las páginas -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "{{ site.nombre }}",
+        "url": "{{ site.url }}",
+        "description": "{{ site.descripcion }}",
+        "logo": "{{ site.url }}/img/logo.png"{% if site.redesSameAs.length %},
+        "sameAs": {{ site.redesSameAs | dump | safe }}{% endif %}
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "{{ site.nombre }}",
+        "url": "{{ site.url }}",
+        "inLanguage": "es"
+      }
+    </script>
+
+    {% block head_extra %}{% endblock %}
+
+    {% set css %}
     {% include "normalize.css" %}
     {% include "styles.css" %}
     {% endset %}
     <!-- feed it through our cssmin filter to minify -->
     <style>
-      {{css | cssmin | safe }}</style>
+      {{ css | cssmin | safe }}</style>
   </head>
   <body>
-    <header>{% include "nav.njk" %}</header>
-    <!-- Contenido Principal -->
-    <main class="main-content">{{ content | safe }}</main>
+    {% include "nav.njk" %}
+    <main class="main-content" id="contenido">
+      {% block content %}{{ content | safe }}{% endblock %}
+    </main>
     {% include "footer.njk" %}
-    <script type="module" src="js/index.js"></script>
+
+    <script type="module" src="/js/index.js"></script>
+    {% block scripts_extra %}{% endblock %}
+
+    {% if site.adsensePublisherId %}
+    <!-- Google AdSense: se activa solo cuando site.adsensePublisherId tiene un valor real -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsensePublisherId }}" crossorigin="anonymous"></script>
+    {% endif %}
   </body>
 </html>

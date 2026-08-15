@@ -1,0 +1,11 @@
+---
+permalink: /ads.txt
+eleventyExcludeFromCollections: true
+---
+{%- if site.adsensePublisherId %}
+google.com, {{ site.adsensePublisherIdShort }}, DIRECT, f08c47fec0942fa0
+{%- else %}
+# ads.txt pendiente: configura site.adsensePublisherId en code/_data/site.js
+# con tu Publisher ID real de Google AdSense (formato ca-pub-XXXXXXXXXXXXXXXX)
+# y esta línea se generará automáticamente en el siguiente build.
+{%- endif %}

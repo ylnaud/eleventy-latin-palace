@@ -1,12 +1,17 @@
 ---
 layout: layouts/base.njk
 permalink: 404.html
-title: Página no encontrada
+title: "Página no encontrada | Ritmo Latino Guide"
 description: Lo sentimos, pero la página que buscas no existe.
+noindex: true
 ---
-
-<h2>{{ title }}</h2>
-<p>
-  Lo sentimos, pero la página que buscas no existe.
-</p>
-<a href="/">Volver al inicio</a>
+<section class="section">
+  <h1>{{ title }}</h1>
+  <p>
+    Lo sentimos, pero la página que buscas no existe o se ha movido.
+  </p>
+  <p>
+    <a href="/" class="button">Volver al inicio</a>
+  </p>
+  <p><a href="/blog/">Ver todas las guías</a></p>
+</section>
